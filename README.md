@@ -61,11 +61,11 @@ PYTHONPATH=original:. .venv/bin/python -m pytest -q
 python3 uds_demo.py examples/synthetic_uds_responses.csv
 ```
 
-**Verified in Jenkins test-stage output (11 December 2026):** **10/10 unit tests passed** (4 original + 6 demonstration) in **0.22 s**. Combined statement/branch coverage: **85%** (original analyzer: **91%**; standalone demo: **80%**). JUnit XML and coverage XML were generated. This does not independently confirm the final pipeline status or the hosted NVIDIA agent's execution.
+**Verified in Jenkins test-stage output (11 December 2026):** **10/10 unit tests passed** (4 original + 6 demonstration) in **0.22 s**. Combined statement/branch coverage: **85%** (original analyzer: **91%**; standalone demo: **80%**). JUnit XML and coverage XML were generated. The Jenkins console confirmed **Finished: SUCCESS** for the complete offline CI pipeline. These results do not verify hosted NVIDIA agent execution.
 
 ### Jenkins pipeline
 
-The [Jenkinsfile](Jenkinsfile) defines clean checkout, Python environment setup, a synthetic-source security scan, unit tests with JUnit and statement/branch coverage reports, and example report artifacts. The UDS **test stage** has been verified from the Jenkins console output: 10 tests passed with 85% combined coverage. The complete pipeline's final `Finished: SUCCESS` message has not yet been checked; **no coverage gate** is enforced. See [Jenkins setup](JENKINS_SETUP.md).
+The [Jenkinsfile](Jenkinsfile) defines clean checkout, Python environment setup, a synthetic-source security scan, unit tests with JUnit and statement/branch coverage reports, and example report artifacts. The UDS **test stage** has been verified from the Jenkins console output: 10 tests passed with 85% combined coverage. The complete Jenkins pipeline ended with **`Finished: SUCCESS`**; **no coverage gate** is enforced. See [Jenkins setup](JENKINS_SETUP.md).
 
 ## Repository guide
 
